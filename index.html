@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Guide – Sistema Jurídico IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #10141c;
+    --surface2: #161b26;
+    --border: #1e2535;
+    --s1: #2563eb;
+    --s1-glow: #2563eb33;
+    --s2: #16a34a;
+    --s2-glow: #16a34a33;
+    --s3: #b45309;
+    --s3-glow: #b4530933;
+    --s4: #7c3aed;
+    --s4-glow: #7c3aed33;
+    --s5: #db2777;
+    --s5-glow: #db277733;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --ok: #22c55e;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --font-head: 'Syne', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0a0c10 0%, #0d1220 50%, #0a0f1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, #2563eb18 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 200px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, #16a34a12 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #2563eb15;
+    border: 1px solid #2563eb40;
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .kpi-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 20px;
+    min-width: 120px;
+  }
+  .kpi-val {
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 800;
+    color: #60a5fa;
+    display: block;
+    line-height: 1;
+  }
+  .kpi-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  /* SECTION HEADER */
+  .section-title {
+    font-family: var(--font-head);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* RISK BANNER */
+  .risk-banner {
+    background: #ef444412;
+    border: 1px solid #ef444440;
+    border-left: 3px solid var(--danger);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .risk-banner .icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .risk-banner h3 { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: #fca5a5; margin-bottom: 6px; }
+  .risk-banner p { font-size: 12px; color: #94a3b8; line-height: 1.6; }
+
+  /* SPRINT CARDS */
+  .sprint-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .sprint-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .sprint-card:hover { box-shadow: 0 0 0 1px var(--border), 0 8px 32px #00000060; }
+
+  .sprint-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+
+  .sprint-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-head);
+    font-size: 16px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .sprint-meta { flex: 1; }
+  .sprint-title {
+    font-family: var(--font-head);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .sprint-period {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .sprint-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .chevron {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .sprint-card.open .chevron { transform: rotate(180deg); }
+
+  .sprint-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 24px;
+  }
+  .sprint-card.open .sprint-body { display: block; }
+
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .body-grid { grid-template-columns: 1fr; }
+    .main { padding: 24px 16px 60px; }
+    .hero { padding: 32px 16px 24px; }
+    .kpi-row { gap: 10px; }
+  }
+
+  .col-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* STEP LIST */
+  .steps { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #cbd5e1;
+  }
+  .step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ALERT LIST */
+  .alerts { display: flex; flex-direction: column; gap: 10px; }
+  .alert {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .alert.warn {
+    background: #f59e0b0d;
+    border: 1px solid #f59e0b25;
+  }
+  .alert.danger {
+    background: #ef44440d;
+    border: 1px solid #ef444425;
+  }
+  .alert.info {
+    background: #3b82f60d;
+    border: 1px solid #3b82f625;
+  }
+  .alert-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .alert-text { color: #94a3b8; }
+  .alert-text strong { font-weight: 700; display: block; margin-bottom: 2px; }
+  .alert.warn .alert-text strong { color: #fcd34d; }
+  .alert.danger .alert-text strong { color: #fca5a5; }
+  .alert.info .alert-text strong { color: #93c5fd; }
+
+  /* SUCCESS CRITERIA */
+  .criteria { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .criterion {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 11px;
+    color: #94a3b8;
+  }
+  .criterion::before { content: '✓'; color: var(--ok); font-weight: 700; }
+  .criteria-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  /* DEPENDENCY CHAIN */
+  .dep-chain {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border-radius: 8px;
+    font-size: 11px;
+  }
+  .dep-item {
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .dep-arrow { color: var(--muted); font-size: 14px; }
+
+  /* GLOBAL RISKS TABLE */
+  .risk-table {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .risk-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .risk-table th {
+    background: var(--surface2);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-head);
+    font-weight: 700;
+  }
+  .risk-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #1e253540;
+    color: #94a3b8;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .risk-table tr:last-child td { border-bottom: none; }
+  .risk-table tr:hover td { background: #ffffff04; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pill-red { background: #ef444418; color: #fca5a5; border: 1px solid #ef444430; }
+  .pill-yellow { background: #f59e0b18; color: #fcd34d; border: 1px solid #f59e0b30; }
+  .pill-green { background: #22c55e18; color: #86efac; border: 1px solid #22c55e30; }
+
+  /* CHECKLIST SECTION */
+  .pre-start {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 40px;
+  }
+  .check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  @media(max-width:600px){ .check-grid { grid-template-columns:1fr; } }
+  .check-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 8px 12px;
+    background: var(--surface2);
+    border-radius: 6px;
+    line-height: 1.5;
+  }
+  .check-icon { flex-shrink: 0; font-size: 13px; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 32px;
+    color: var(--muted);
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+    line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">⚖️ Sistema Jurídico com IA · Guia do Gestor de Projeto</div>
+  <h1>Plano de Execução:<br>Jornada de 70 Dias</h1>
+  <p class="hero-sub">Análise crítica, alertas de risco e passo a passo executivo para cada Sprint. Leia os alertas antes de iniciar cada fase — eles são o diferencial entre entregar ou atrasar.</p>
+  <div class="kpi-row">
+    <div class="kpi">
+      <span class="kpi-val">70</span>
+      <span class="kpi-label">Dias totais</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-val">5</span>
+      <span class="kpi-label">Sprints</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-val">2</span>
+      <span class="kpi-label">Devs</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-val">~20</span>
+      <span class="kpi-label">Entregas</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-val" style="color:#ef4444">ALTO</span>
+      <span class="kpi-label">Nível de risco</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- ALERTA GLOBAL -->
+  <div class="risk-banner">
+    <div class="icon">🚨</div>
+    <div>
+      <h3>Aviso Crítico do Gestor — Leia Antes de Qualquer Coisa</h3>
+      <p>Com 2 desenvolvedores Pleno/Sênior, este projeto é <strong>executável mas sem margem para erro de planejamento</strong>. O maior risco não é técnico: é o escopo não estar 100% definido no Dia 1. Qualquer "ah, preciso também de..." descoberto após o S2 pode quebrar o cronograma inteiro. Exija um documento de requisitos assinado antes de começar.</p>
+    </div>
+  </div>
+
+  <!-- PRÉ-START CHECKLIST -->
+  <div class="section-title">📋 Antes do Dia 1 — Checklist de Pré-partida</div>
+  <div class="pre-start">
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:4px">Estes itens precisam estar resolvidos <strong style="color:#fcd34d">antes</strong> de qualquer linha de código. São os assassinos silenciosos do projeto.</p>
+    <div class="check-grid">
+      <div class="check-item"><span class="check-icon">📝</span>Documento de requisitos assinado pelo cliente (escopo fechado)</div>
+      <div class="check-item"><span class="check-icon">🔑</span>API keys da OpenAI/Claude/AWS já adquiridas e com créditos</div>
+      <div class="check-item"><span class="check-icon">💳</span>Budget de infra cloud definido e aprovado (AWS/GCP/Azure)</div>
+      <div class="check-item"><span class="check-icon">⚖️</span>Conformidade com LGPD validada por advogado — dados jurídicos são sensíveis</div>
+      <div class="check-item"><span class="check-icon">🏢</span>Ambiente de staging e produção já contratados</div>
+      <div class="check-item"><span class="check-icon">🎯</span>Definition of Done (DoD) acordada com o cliente para cada Sprint</div>
+      <div class="check-item"><span class="check-icon">🗓️</span>Cerimônias de review agendadas (S1→S2→S3→S4→S5)</div>
+      <div class="check-item"><span class="check-icon">👥</span>Perfil dos 2 devs definido: 1 backend/AI + 1 fullstack/frontend</div>
+    </div>
+  </div>
+
+  <!-- SPRINTS -->
+  <div class="section-title">🗓️ Execução Sprint a Sprint — Passo a Passo + Alertas</div>
+
+  <div class="sprint-grid">
+
+    <!-- SPRINT 1 -->
+    <div class="sprint-card open" id="s1">
+      <div class="sprint-header" onclick="toggle('s1')">
+        <div class="sprint-num" style="background:#2563eb20;color:#60a5fa;border:1px solid #2563eb40">S1</div>
+        <div class="sprint-meta">
+          <div class="sprint-title">Arquitetura e Setup</div>
+          <div class="sprint-period">Dias 1–14 · Entregável: API funcional + IA configurada</div>
+        </div>
+        <div class="sprint-tags">
+          <span class="tag" style="background:#2563eb18;color:#93c5fd;border:1px solid #2563eb30">Fundação</span>
+          <span class="tag" style="background:#ef444418;color:#fca5a5;border:1px solid #ef444430">Crítico</span>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="sprint-body">
+        <div class="body-grid">
+          <div>
+            <div class="col-title">🪜 Passo a Passo de Execução</div>
+            <ul class="steps">
+              <li class="step">
+                <span class="step-num" style="background:#2563eb20;color:#60a5fa">1</span>
+                <span><strong style="color:#e2e8f0">Dia 1–2:</strong> Setup do repositório Git (monorepo ou poly), definição de branches (main/develop/feat/*), criação do Docker Compose com PostgreSQL + Redis + pgvector. Nenhum dev escreve código sem o ambiente local rodando igual.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#2563eb20;color:#60a5fa">2</span>
+                <span><strong style="color:#e2e8f0">Dia 3–4:</strong> Modelagem do banco. Revisar o schema das tabelas Users, Cases, Documents com o cliente antes de criar. Migrations com Alembic configuradas. Cada coluna precisa de justificativa de negócio.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#2563eb20;color:#60a5fa">3</span>
+                <span><strong style="color:#e2e8f0">Dia 5–7:</strong> Conexão com pgvector (ou Pinecone). Testar inserção de embeddings simples. Garantir que a latência de busca semântica é aceitável (&lt;500ms) com volume sintético.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#2563eb20;color:#60a5fa">4</span>
+                <span><strong style="color:#e2e8f0">Dia 8–10:</strong> Wrapper da Claude/OpenAI API com sistema de prompts estruturados e guardrails de zero-alucinação (temperature baixa, system prompts assertivos, validação de output).</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#2563eb20;color:#60a5fa">5</span>
+                <span><strong style="color:#e2e8f0">Dia 11–14:</strong> Pipeline RAG básico end-to-end funcionando. Indexar 3 documentos de teste, fazer 5 queries e validar relevância. Review com cliente no Dia 14.</span>
+              </li>
+            </ul>
+            <div class="dep-chain">
+              <span style="font-size:10px;color:var(--muted);margin-right:4px">DEPENDÊNCIAS:</span>
+              <span class="dep-item" style="background:#2563eb20;color:#93c5fd">Docker</span>
+              <span class="dep-arrow">→</span>
+              <span class="dep-item" style="background:#2563eb20;color:#93c5fd">PostgreSQL</span>
+              <span class="dep-arrow">→</span>
+              <span class="dep-item" style="background:#2563eb20;color:#93c5fd">pgvector</span>
+              <span class="dep-arrow">→</span>
+              <span class="dep-item" style="background:#16a34a20;color:#86efac">Claude API</span>
+              <span class="dep-arrow">→</span>
+              <span class="dep-item" style="background:#16a34a20;color:#86efac">RAG</span>
+            </div>
+          </div>
+          <div>
+            <div class="col-title">⚠️ Alertas e Riscos</div>
+            <div class="alerts">
+              <div class="alert danger">
+                <span class="alert-icon">🔴</span>
+                <div class="alert-text">
+                  <strong>Risco ALTO: Schema do banco mal definido</strong>
+                  Alterações na estrutura das tabelas após S2 são caríssimas. Se o cliente mudar "ah, preciso de subcasos" no Dia 20, será refatoração massiva. Exija sign-off do schema antes do Dia 4.
+                </div>
+              </div>
+              <div class="alert danger">
+                <span class="alert-icon">🔴</span>
+                <div class="alert-text">
+                  <strong>Risco ALTO: Custo de API de IA sem limite</strong>
+                  Sem rate limiting e cache no Wrapper da Claude API, os custos explodem em testes. Implementar cache de respostas (Redis) e limites por usuário desde o primeiro dia.
+                </div>
+              </div>
+              <div class="alert warn">
+                <span class="alert-icon">🟡</span>
+                <div class="alert-text">
+                  <strong>Risco MÉDIO: pgvector vs Pinecone</strong>
+                  pgvector é mais barato mas escala pior. Pinecone é mais caro mas robusto. Decidir agora — migrar depois é um dia inteiro de trabalho perdido.
+                </div>
+              </div>
+              <div class="alert info">
+                <span class="alert-icon">🔵</span>
+                <div class="alert-text">
+                  <strong>Boa Prática: Documentar tudo no README</strong>
+                  Cada dev deve documentar o que configura. Rotatividade zero não é garantia.
+                </div>
+              </div>
+            </div>
+            <div class="criteria">
+              <div class="criteria-title">✅ Critérios de saída do S1</div>
+              <div class="criterion">API FastAPI rodando e respondendo em /health</div>
+              <div class="criterion">PostgreSQL + pgvector com schema aplicado</div>
+              <div class="criterion">Claude API chamada com sucesso retornando texto estruturado</div>
+              <div class="criterion">Pipeline RAG: 1 doc indexado + 1 query respondida com fonte</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRINT 2 -->
+    <div class="sprint-card" id="s2">
+      <div class="sprint-header" onclick="toggle('s2')">
+        <div class="sprint-num" style="background:#16a34a20;color:#86efac;border:1px solid #16a34a40">S2</div>
+        <div class="sprint-meta">
+          <div class="sprint-title">Processamento de Documentos — IA Core</div>
+          <div class="sprint-period">Dias 15–28 · Entregável: Upload, Análise e Score de Risco</div>
+        </div>
+        <div class="sprint-tags">
+          <span class="tag" style="background:#16a34a18;color:#86efac;border:1px solid #16a34a30">IA Core</span>
+          <span class="tag" style="background:#ef444418;color:#fca5a5;border:1px solid #ef444430">Crítico</span>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="sprint-body">
+        <div class="body-grid">
+          <div>
+            <div class="col-title">🪜 Passo a Passo de Execução</div>
+            <ul class="steps">
+              <li class="step">
+                <span class="step-num" style="background:#16a34a20;color:#86efac">1</span>
+                <span><strong style="color:#e2e8f0">Dia 15–17:</strong> Endpoint de upload de documentos (PDF, DOCX, imagens). Usar S3 ou equivalente para armazenamento. Implementar OCR (Tesseract ou AWS Textract) para PDFs escaneados. Atenção: PDFs jurídicos são frequentemente escaneados.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#16a34a20;color:#86efac">2</span>
+                <span><strong style="color:#e2e8f0">Dia 18–20:</strong> Pipeline de extração e chunking de texto. Cada documento vira N chunks com metadados (página, seção, data). Testar com documentos reais do cliente.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#16a34a20;color:#86efac">3</span>
+                <span><strong style="color:#e2e8f0">Dia 21–23:</strong> Motor de análise jurídica: prompt engineering para identificar tipo de documento, partes envolvidas, cláusulas críticas, prazos e obrigações.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#16a34a20;color:#86efac">4</span>
+                <span><strong style="color:#e2e8f0">Dia 24–26:</strong> Score de Risco. Definir com o advogado os critérios de risco (alto/médio/baixo). IA pondera e justifica. Output: JSON estruturado com score + razões.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#16a34a20;color:#86efac">5</span>
+                <span><strong style="color:#e2e8f0">Dia 27–28:</strong> Testes com 20+ documentos reais. Validar acurácia com o advogado. Review e ajuste de prompts antes de seguir para S3.</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-title">⚠️ Alertas e Riscos</div>
+            <div class="alerts">
+              <div class="alert danger">
+                <span class="alert-icon">🔴</span>
+                <div class="alert-text">
+                  <strong>Risco CRÍTICO: Alucinação da IA em contexto jurídico</strong>
+                  Um score de risco errado pode levar um advogado a perder um prazo ou uma causa. Nunca mostrar output da IA sem fonte (citação do trecho do documento). Implementar "confidence score" e exibir sempre o contexto usado.
+                </div>
+              </div>
+              <div class="alert danger">
+                <span class="alert-icon">🔴</span>
+                <div class="alert-text">
+                  <strong>Risco ALTO: PDFs escaneados sem OCR adequado</strong>
+                  80% dos documentos jurídicos brasileiros são scans de má qualidade. Tesseract gratuito falha frequentemente. Orçar AWS Textract (~$1.50/1000 páginas) desde já.
+                </div>
+              </div>
+              <div class="alert warn">
+                <span class="alert-icon">🟡</span>
+                <div class="alert-text">
+                  <strong>Risco MÉDIO: Latência no processamento</strong>
+                  Um PDF de 100 páginas pode demorar 2+ minutos para processar. Implementar processamento assíncrono com filas (Celery + Redis) e notificação ao usuário.
+                </div>
+              </div>
+              <div class="alert warn">
+                <span class="alert-icon">🟡</span>
+                <div class="alert-text">
+                  <strong>Risco MÉDIO: Custo explosivo de tokens</strong>
+                  Processar documentos grandes via API de LLM pode custar $5–50/doc dependendo do modelo. Implementar estratégia de chunking inteligente e cache.
+                </div>
+              </div>
+            </div>
+            <div class="criteria">
+              <div class="criteria-title">✅ Critérios de saída do S2</div>
+              <div class="criterion">Upload e OCR funcionando para PDF + DOCX</div>
+              <div class="criterion">Score de risco gerado com fonte (anti-alucinação)</div>
+              <div class="criterion">Advogado valida manualmente 20 análises como "corretas"</div>
+              <div class="criterion">Processamento assíncrono sem travar a API</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRINT 3 -->
+    <div class="sprint-card" id="s3">
+      <div class="sprint-header" onclick="toggle('s3')">
+        <div class="sprint-num" style="background:#b4530920;color:#fbbf24;border:1px solid #b4530940">S3</div>
+        <div class="sprint-meta">
+          <div class="sprint-title">Gestão de Casos — Mesa de Trabalho</div>
+          <div class="sprint-period">Dias 29–42 · Entregável: Expedientes + Prazos + Dashboard</div>
+        </div>
+        <div class="sprint-tags">
+          <span class="tag" style="background:#b4530918;color:#fbbf24;border:1px solid #b4530930">Produto</span>
+          <span class="tag" style="background:#f59e0b18;color:#fcd34d;border:1px solid #f59e0b30">Médio risco</span>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="sprint-body">
+        <div class="body-grid">
+          <div>
+            <div class="col-title">🪜 Passo a Passo de Execução</div>
+            <ul class="steps">
+              <li class="step">
+                <span class="step-num" style="background:#b4530920;color:#fbbf24">1</span>
+                <span><strong style="color:#e2e8f0">Dia 29–31:</strong> CRUD completo de Cases (expedientes). Vinculação com documentos do S2. Campos obrigatórios: número do processo, tribunal, partes, advogado responsável, status.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#b4530920;color:#fbbf24">2</span>
+                <span><strong style="color:#e2e8f0">Dia 32–35:</strong> Sistema de prazos com alertas. Prazos processuais têm regras complexas (dias úteis, feriados, suspensões). Validar as regras com o advogado — não inventar lógica.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#b4530920;color:#fbbf24">3</span>
+                <span><strong style="color:#e2e8f0">Dia 36–39:</strong> Dashboard do advogado. Métricas: casos ativos, prazos próximos, score médio de risco, documentos pendentes de análise. Usar gráficos simples (Chart.js ou Recharts).</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#b4530920;color:#fbbf24">4</span>
+                <span><strong style="color:#e2e8f0">Dia 40–42:</strong> Notificações por e-mail/WhatsApp para prazos críticos. Integrar com SendGrid ou similar. Review final com cliente e validação do fluxo completo S1→S2→S3.</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-title">⚠️ Alertas e Riscos</div>
+            <div class="alerts">
+              <div class="alert danger">
+                <span class="alert-icon">🔴</span>
+                <div class="alert-text">
+                  <strong>Risco ALTO: Prazo processual calculado errado = responsabilidade civil</strong>
+                  O sistema não pode calcular prazos sozinho sem validação jurídica. Implementar como lembrete visual, nunca como substituto do julgamento do advogado. Adicionar disclaimer legal.
+                </div>
+              </div>
+              <div class="alert warn">
+                <span class="alert-icon">🟡</span>
+                <div class="alert-text">
+                  <strong>Risco MÉDIO: Escopo crescente no Dashboard</strong>
+                  Cliente vai pedir "ah, quero ver também..." a cada iteração. Congelar escopo do dashboard no Dia 29 ou usar template configurável.
+                </div>
+              </div>
+              <div class="alert info">
+                <span class="alert-icon">🔵</span>
+                <div class="alert-text">
+                  <strong>Ponto de atenção: Integração com TJ/CNJ</strong>
+                  Se o cliente pedir integração com sistemas públicos dos tribunais no futuro, orçar separadamente — é um projeto à parte.
+                </div>
+              </div>
+            </div>
+            <div class="criteria">
+              <div class="criteria-title">✅ Critérios de saída do S3</div>
+              <div class="criterion">Caso criado → documento anexado → análise IA visível</div>
+              <div class="criterion">Alerta de prazo enviado por e-mail 48h antes</div>
+              <div class="criterion">Dashboard carregando em menos de 2 segundos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRINT 4 -->
+    <div class="sprint-card" id="s4">
+      <div class="sprint-header" onclick="toggle('s4')">
+        <div class="sprint-num" style="background:#7c3aed20;color:#c4b5fd;border:1px solid #7c3aed40">S4</div>
+        <div class="sprint-meta">
+          <div class="sprint-title">Interface e UX — Vitrine do Produto</div>
+          <div class="sprint-period">Dias 43–56 · Entregável: Chat jurídico + Portal do Cliente</div>
+        </div>
+        <div class="sprint-tags">
+          <span class="tag" style="background:#7c3aed18;color:#c4b5fd;border:1px solid #7c3aed30">Produto</span>
+          <span class="tag" style="background:#f59e0b18;color:#fcd34d;border:1px solid #f59e0b30">Médio risco</span>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="sprint-body">
+        <div class="body-grid">
+          <div>
+            <div class="col-title">🪜 Passo a Passo de Execução</div>
+            <ul class="steps">
+              <li class="step">
+                <span class="step-num" style="background:#7c3aed20;color:#c4b5fd">1</span>
+                <span><strong style="color:#e2e8f0">Dia 43–46:</strong> Portal do Cliente: área autenticada onde o cliente acompanha o status do seu processo, documentos enviados e comunicados do advogado. Acesso somente leitura, RLS por caso.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#7c3aed20;color:#c4b5fd">2</span>
+                <span><strong style="color:#e2e8f0">Dia 47–51:</strong> Chat Jurídico com IA. O cliente faz perguntas sobre seu processo e a IA responde com base apenas nos documentos vinculados ao caso dele (RAG com filtro de tenant). Crítico: IA não responde fora do contexto do caso.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#7c3aed20;color:#c4b5fd">3</span>
+                <span><strong style="color:#e2e8f0">Dia 52–54:</strong> UI/UX polish: responsividade mobile, acessibilidade básica (WCAG AA), loading states, mensagens de erro amigáveis. Testar com usuário não-técnico real.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#7c3aed20;color:#c4b5fd">4</span>
+                <span><strong style="color:#e2e8f0">Dia 55–56:</strong> Teste de aceitação do usuário (UAT) com o advogado + 1 cliente piloto. Registrar todos os feedbacks para S5.</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-title">⚠️ Alertas e Riscos</div>
+            <div class="alerts">
+              <div class="alert danger">
+                <span class="alert-icon">🔴</span>
+                <div class="alert-text">
+                  <strong>Risco CRÍTICO: Vazamento de dados entre clientes</strong>
+                  O Chat não pode sob hipótese alguma mostrar dados do caso A para o cliente B. Testar exaustivamente o isolamento de tenant (RLS) antes de qualquer cliente real usar.
+                </div>
+              </div>
+              <div class="alert danger">
+                <span class="alert-icon">🔴</span>
+                <div class="alert-text">
+                  <strong>Risco ALTO: IA dando conselho jurídico indevido</strong>
+                  O chat deve ser assistente informativo, não advogado. Adicionar disclaimer obrigatório em cada resposta: "Esta é uma análise automatizada e não substitui orientação jurídica profissional."
+                </div>
+              </div>
+              <div class="alert warn">
+                <span class="alert-icon">🟡</span>
+                <div class="alert-text">
+                  <strong>Risco MÉDIO: UX tomando mais tempo que previsto</strong>
+                  Clientes jurídicos são conservadores. Interface muito moderna pode gerar resistência. Fazer teste de usabilidade no Dia 53 antes de finalizar.
+                </div>
+              </div>
+            </div>
+            <div class="criteria">
+              <div class="criteria-title">✅ Critérios de saída do S4</div>
+              <div class="criterion">Cliente faz login, vê processo, envia mensagem no chat</div>
+              <div class="criterion">IA responde com base APENAS nos documentos do caso</div>
+              <div class="criterion">Zero vazamento de dados entre contas (teste formal)</div>
+              <div class="criterion">UAT aprovado pelo advogado e cliente piloto</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRINT 5 -->
+    <div class="sprint-card" id="s5">
+      <div class="sprint-header" onclick="toggle('s5')">
+        <div class="sprint-num" style="background:#db277720;color:#f9a8d4;border:1px solid #db277740">S5</div>
+        <div class="sprint-meta">
+          <div class="sprint-title">Integração e Go-Live — Inauguração</div>
+          <div class="sprint-period">Dias 57–70 · Entregável: Sistema em produção + monitorado</div>
+        </div>
+        <div class="sprint-tags">
+          <span class="tag" style="background:#db277718;color:#f9a8d4;border:1px solid #db277730">Produção</span>
+          <span class="tag" style="background:#ef444418;color:#fca5a5;border:1px solid #ef444430">Crítico</span>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="sprint-body">
+        <div class="body-grid">
+          <div>
+            <div class="col-title">🪜 Passo a Passo de Execução</div>
+            <ul class="steps">
+              <li class="step">
+                <span class="step-num" style="background:#db277720;color:#f9a8d4">1</span>
+                <span><strong style="color:#e2e8f0">Dia 57–59:</strong> Testes de carga e stress. Simular 100 usuários simultâneos com k6 ou Locust. Identificar gargalos antes de ir ao ar. Ajustar connection pool do banco.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#db277720;color:#f9a8d4">2</span>
+                <span><strong style="color:#e2e8f0">Dia 60–62:</strong> Configurar CI/CD completo (GitHub Actions). Deploy automatizado para staging com testes rodando. Somente passa para prod se todos os testes passam.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#db277720;color:#f9a8d4">3</span>
+                <span><strong style="color:#e2e8f0">Dia 63–65:</strong> Observabilidade: Sentry para erros, Datadog ou Grafana para métricas de sistema, logs estruturados (JSON). Definir alertas: se erro rate &gt; 1% ou latência &gt; 2s → notificação imediata.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#db277720;color:#f9a8d4">4</span>
+                <span><strong style="color:#e2e8f0">Dia 66–68:</strong> Deploy em produção com estratégia blue-green ou canary. Migração de dados se houver dados de teste. Backup automático do banco configurado.</span>
+              </li>
+              <li class="step">
+                <span class="step-num" style="background:#db277720;color:#f9a8d4">5</span>
+                <span><strong style="color:#e2e8f0">Dia 69–70:</strong> Treinamento do advogado, documentação de usuário, runbook de incidentes. Definir SLA e contrato de suporte pós-lançamento antes do Go-Live.</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-title">⚠️ Alertas e Riscos</div>
+            <div class="alerts">
+              <div class="alert danger">
+                <span class="alert-icon">🔴</span>
+                <div class="alert-text">
+                  <strong>Risco CRÍTICO: Ir ao ar sem plano de rollback</strong>
+                  Definir exatamente: se algo quebrar no Dia 68, qual é o procedimento? Quem aciona? Em quanto tempo revertem? Sem esse plano documentado, não vão ao ar.
+                </div>
+              </div>
+              <div class="alert danger">
+                <span class="alert-icon">🔴</span>
+                <div class="alert-text">
+                  <strong>Risco ALTO: Contrato de suporte pós-Go-Live indefinido</strong>
+                  O cliente vai reportar bugs. Sem contrato definindo SLA de suporte (ex: bugs críticos em 4h, bugs menores em 48h), os devs ficam presos em suporte gratuito eternamente.
+                </div>
+              </div>
+              <div class="alert warn">
+                <span class="alert-icon">🟡</span>
+                <div class="alert-text">
+                  <strong>Risco MÉDIO: Débito técnico acumulado</strong>
+                  70 dias de sprint agressivo gera débito técnico. Planejar Sprint 6 de estabilização no contrato — não fingir que o código estará perfeito no Dia 70.
+                </div>
+              </div>
+              <div class="alert info">
+                <span class="alert-icon">🔵</span>
+                <div class="alert-text">
+                  <strong>LGPD: Política de retenção de dados</strong>
+                  Documentos jurídicos de clientes precisam ter prazo de retenção definido. Implementar deleção automática conforme política acordada.
+                </div>
+              </div>
+            </div>
+            <div class="criteria">
+              <div class="criteria-title">✅ Critérios de saída do S5 (Go-Live)</div>
+              <div class="criterion">Zero erros críticos nas últimas 24h de staging</div>
+              <div class="criterion">Backup automático testado e restauração validada</div>
+              <div class="criterion">Monitoramento ativo com alertas configurados</div>
+              <div class="criterion">Runbook de incidentes e plano de rollback documentados</div>
+              <div class="criterion">Contrato de suporte pós-lançamento assinado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TABELA DE RISCOS GLOBAIS -->
+  <div class="section-title">🎯 Mapa de Riscos Consolidado</div>
+  <div class="risk-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Risco</th>
+          <th>Sprint</th>
+          <th>Severidade</th>
+          <th>Mitigação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Schema do banco alterado após S1</td>
+          <td>S1</td>
+          <td><span class="pill pill-red">CRÍTICO</span></td>
+          <td>Sign-off obrigatório do schema antes do Dia 5</td>
+        </tr>
+        <tr>
+          <td>Alucinação da IA em análise jurídica</td>
+          <td>S2</td>
+          <td><span class="pill pill-red">CRÍTICO</span></td>
+          <td>RAG com citação obrigatória de fonte + disclaimer legal</td>
+        </tr>
+        <tr>
+          <td>Vazamento de dados entre clientes (chat)</td>
+          <td>S4</td>
+          <td><span class="pill pill-red">CRÍTICO</span></td>
+          <td>RLS rigoroso + testes de isolamento formais</td>
+        </tr>
+        <tr>
+          <td>Deploy sem plano de rollback</td>
+          <td>S5</td>
+          <td><span class="pill pill-red">CRÍTICO</span></td>
+          <td>Runbook obrigatório antes do Go-Live</td>
+        </tr>
+        <tr>
+          <td>Custos de API de IA estourados</td>
+          <td>S1–S5</td>
+          <td><span class="pill pill-yellow">ALTO</span></td>
+          <td>Rate limiting + cache Redis + alertas de billing</td>
+        </tr>
+        <tr>
+          <td>OCR ruim em documentos escaneados</td>
+          <td>S2</td>
+          <td><span class="pill pill-yellow">ALTO</span></td>
+          <td>AWS Textract orçado; fallback manual documentado</td>
+        </tr>
+        <tr>
+          <td>Prazo processual calculado incorretamente</td>
+          <td>S3</td>
+          <td><span class="pill pill-yellow">ALTO</span></td>
+          <td>Sistema como lembrete, nunca como autoridade jurídica</td>
+        </tr>
+        <tr>
+          <td>Suporte pós-Go-Live sem contrato</td>
+          <td>S5</td>
+          <td><span class="pill pill-yellow">ALTO</span></td>
+          <td>Contrato de manutenção assinado antes do Dia 70</td>
+        </tr>
+        <tr>
+          <td>Escopo crescendo em cada Sprint Review</td>
+          <td>Todos</td>
+          <td><span class="pill pill-yellow">ALTO</span></td>
+          <td>Change request formal com impacto em prazo e custo</td>
+        </tr>
+        <tr>
+          <td>LGPD: dados jurídicos sem política de retenção</td>
+          <td>S1/S5</td>
+          <td><span class="pill pill-yellow">ALTO</span></td>
+          <td>DPO consultado; política definida e implementada no S1</td>
+        </tr>
+        <tr>
+          <td>Dev doente ou saindo do projeto</td>
+          <td>Todos</td>
+          <td><span class="pill pill-yellow">MÉDIO</span></td>
+          <td>Documentação contínua; nenhum dev é "bus factor 1"</td>
+        </tr>
+        <tr>
+          <td>Resistência do advogado à UI</td>
+          <td>S4</td>
+          <td><span class="pill pill-green">BAIXO</span></td>
+          <td>UAT antecipado no Dia 53 com usuário real</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<div class="footer">
+  Sistema Jurídico com IA · Guia do Gestor de Projeto · 70 dias · 5 Sprints<br>
+  <span style="color:#ef4444">⚠️</span> Este guia não substitui um plano de projeto formal. Use em conjunto com Jira, Asana ou Linear.
+</div>
+
+<script>
+  function toggle(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  // Animate cards on load
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.sprint-card');
+    cards.forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(16px)';
+      setTimeout(() => {
+        card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 100 + i * 80);
+    });
+  });
+</script>
+
+</body>
+</html>
